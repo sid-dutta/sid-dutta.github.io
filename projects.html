@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Sid Dutta</title>
-  <meta name="description" content="Projects by Sid Dutta: PCB design at HyTech Racing, Huntington's disease protein design research, and the Window pen-pal app from HackGT 13.">
+  <meta name="description" content="Projects by Sid Dutta: a double-clap sleep and wake switch built on an ESP32, PCB design at HyTech Racing, Huntington's disease protein design research, and the Window pen-pal app from HackGT 13.">
   <meta name="theme-color" content="#e6d9c0">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Pinyon+Script&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <script defer src="js/site.js?v=7"></script>
   <noscript><style>.tabpanel[hidden] { display: block; margin-bottom: 3em; } .tabs-right { display: none; }</style></noscript>
 </head>
@@ -41,18 +41,140 @@
         <h1>Projects</h1>
       </header>
 
-      <!-- DISCOVERY PROJECT: replace this panel with the full feature (The Problem, The Process, The Outcome) after the showcase. -->
       <section class="tabpanel" role="tabpanel" id="panel-discovery" aria-labelledby="tab-discovery">
         <article class="project text-only">
           <div class="project-body">
-            <p class="status">Coming soon</p>
-            <h2>Discovery Project: lidar belt for blind users</h2>
-            <p>The full Discovery Project feature will be added after the showcase. The project is a belt with a lidar sensor and a microcontroller that detects people and objects and alerts the wearer with vibration. It uses 3D printing, embedded programming, and sensor data processing. I will prototype it this fall, test it in the spring, and get feedback from visually impaired users.</p>
+            <h2>Discovery Project: a double-clap switch for my Mac</h2>
+            <p>I built a device that puts my Mac to sleep when I clap twice and wakes it when I clap twice again. An analog microphone feeds an ESP32 microcontroller, which measures loudness, decides whether a double clap happened, and then talks to the Mac over two protocols: USB serial to put it to sleep and Bluetooth to wake it. The project covers sensor sampling, signal processing, an RTOS, and two communication protocols.</p>
             <dl class="facts">
-              <dt>Parts</dt><dd>Lidar sensor, microcontroller, vibration alerts, 3D-printed housing</dd>
-              <dt>Resources</dt><dd>Hive Makerspace (3D printing, PCB fabrication, laser cutting) and the ECE instructional labs</dd>
-              <dt>Timeline</dt><dd>Prototype in fall 2026, test and refine in spring 2027</dd>
+              <dt>Hardware</dt><dd>Classic ESP32 dev board, analog microphone module, breadboard</dd>
+              <dt>Software</dt><dd>Arduino IDE (C++), FreeRTOS, Python with pyserial</dd>
+              <dt>Protocols</dt><dd>UART serial over USB, Bluetooth HID keyboard</dd>
+              <dt>Built</dt><dd>November 2026</dd>
             </dl>
+
+            <figure class="snap tape-c tilt-l">
+              <video controls playsinline preload="metadata" width="1280" height="720" poster="images/project-clap-demo-poster.jpg">
+                <source src="video/clap-demo.mp4" type="video/mp4">
+                Your browser cannot play this video.
+              </video>
+              <figcaption>The finished device. A double clap puts the Mac to sleep, and a second double clap wakes it. Video: Sid Dutta</figcaption>
+            </figure>
+
+            <figure class="snap tape-b tilt-r">
+              <svg viewBox="0 0 760 240" role="img" aria-labelledby="flow-title flow-desc" font-family="inherit">
+                <title id="flow-title">How the double-clap switch works</title>
+                <desc id="flow-desc">A microphone feeds an ESP32 running three FreeRTOS tasks. On a double clap the ESP32 sends SLEEP over USB serial to a Python script on the Mac, which puts the Mac to sleep. On the next double clap the ESP32 sends a Shift key over Bluetooth as a keyboard, which wakes the Mac.</desc>
+                <defs>
+                  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M0 0 L10 5 L0 10 z" fill="#7a1e35"/>
+                  </marker>
+                </defs>
+                <g fill="#fbf1e1" stroke="#7a1e35" stroke-width="2">
+                  <rect x="10" y="30" width="120" height="60" rx="8"/>
+                  <rect x="190" y="20" width="200" height="80" rx="8"/>
+                  <rect x="470" y="30" width="120" height="60" rx="8"/>
+                  <rect x="640" y="30" width="110" height="60" rx="8"/>
+                  <rect x="190" y="160" width="200" height="60" rx="8"/>
+                  <rect x="640" y="160" width="110" height="60" rx="8"/>
+                </g>
+                <g stroke="#7a1e35" stroke-width="2" fill="none" marker-end="url(#arr)">
+                  <line x1="130" y1="60" x2="188" y2="60"/>
+                  <line x1="390" y1="60" x2="468" y2="60"/>
+                  <line x1="590" y1="60" x2="638" y2="60"/>
+                  <line x1="290" y1="100" x2="290" y2="158"/>
+                  <line x1="390" y1="190" x2="638" y2="190"/>
+                </g>
+                <g fill="#33201f" text-anchor="middle" font-size="15" font-weight="600">
+                  <text x="70" y="57">Microphone</text>
+                  <text x="290" y="47">ESP32 (FreeRTOS)</text>
+                  <text x="530" y="57">Python on Mac</text>
+                  <text x="695" y="65">Mac sleeps</text>
+                  <text x="290" y="187">Bluetooth keyboard</text>
+                  <text x="695" y="195">Mac wakes</text>
+                </g>
+                <g fill="#6b5a55" text-anchor="middle" font-size="12.5">
+                  <text x="70" y="77">GPIO 34, ADC</text>
+                  <text x="290" y="69">sampler, detector, comm</text>
+                  <text x="530" y="77">pmset sleepnow</text>
+                  <text x="290" y="206">sends a Shift key</text>
+                  <text x="429" y="48">USB serial</text>
+                  <text x="429" y="80">"SLEEP"</text>
+                  <text x="514" y="180">Bluetooth</text>
+                </g>
+                <text x="300" y="134" fill="#6b5a55" font-size="12.5">on the next double clap</text>
+              </svg>
+              <figcaption>How the pieces connect. Diagram by Sid Dutta.</figcaption>
+            </figure>
+
+            <h3>The problem</h3>
+            <p>My original pitch was an EMG-controlled prosthetic hand: a 3D-printed hand that reads the muscle signals in my forearm with a microcontroller and moves servo motors to open, close, and pinch.</p>
+            <p>I changed projects after noticing a real problem in my everyday life. My roommate goes to sleep before I do, and he asked me to turn my computer off. I decided to build a device that handles it: a double clap puts my computer to sleep, and another double clap wakes it. The project also fit what I wanted to learn, which was how a microcontroller communicates with other devices and how an RTOS runs several jobs on one chip.</p>
+
+            <h3>The process</h3>
+            <ol class="steps">
+              <li><strong>Setup.</strong> I used a classic ESP32 dev board, which has no native USB, and the Arduino IDE. My Mac did not detect the board at first because the first USB cable carried power only. A data cable fixed it.</li>
+              <li><strong>Reading the microphone.</strong> The microphone is an analog module with three pins. I connected its output to GPIO 34 on the ESP32's ADC1, which keeps working when Bluetooth is on. In silence the reading sits near 1720.</li>
+            </ol>
+
+            <figure class="snap snap-med tape-b tilt-l">
+              <img src="images/project-clap-mic.jpg" width="1600" height="1241" loading="lazy" alt="An ESP32 development board on a breadboard with three jumper wires running to a small purple microphone module">
+              <figcaption>The ESP32 and the analog microphone. Photo: Sid Dutta</figcaption>
+            </figure>
+
+            <ol class="steps">
+              <li><strong>Measuring loudness.</strong> Sound moves the reading above and below that middle value, so one sample says little. I read the pin as fast as possible for 50 milliseconds and took the difference between the highest and lowest values. Silence measured about 170 and a clap about 1800.</li>
+            </ol>
+
+            <figure class="snap snap-code tape-a tilt-r">
+              <img src="images/project-clap-code-sampler.png" width="930" height="822" loading="lazy" alt="Arduino code for the sampler task: for 50 milliseconds it reads analog pin 34, tracks the minimum and maximum values, and sends the difference to a queue">
+              <figcaption>The sampler task from the final sketch. For 50 milliseconds it records the lowest and highest reading on pin 34, then sends the difference to the detector through a queue. Screenshot: Sid Dutta</figcaption>
+            </figure>
+
+            <figure class="snap snap-code tape-b tilt-l">
+              <img src="images/project-clap-plot.png" width="1238" height="722" loading="lazy" alt="Serial Plotter graph of the loudness value: a flat line near 170 with one tall spike to about 1800 and a smaller spike to about 530">
+              <figcaption>The loudness value in the Arduino Serial Plotter. Silence stays near 170 and a clap spikes to about 1800. Screenshot: Sid Dutta</figcaption>
+            </figure>
+
+            <ol class="steps">
+              <li><strong>Detecting claps.</strong> A loudness above 500 counts as a clap, and the detector re-arms only after the loudness falls below 300. Two thresholds keep one clap's echo from counting more than once. Two claps within two seconds count as a double clap.</li>
+            </ol>
+
+            <figure class="snap snap-code tape-c tilt-l">
+              <img src="images/project-clap-code-detector.png" width="1084" height="1018" loading="lazy" alt="Arduino code for the detector task: it waits for loudness values from a queue, arms at 500 and re-arms below 300, counts two claps within 2000 milliseconds as a double clap, and sends a sleep or wake event">
+              <figcaption>The detector task. It arms above 500, re-arms below 300, and counts two claps within 2000 milliseconds as a double clap. It then sends a sleep or wake event and ignores sound for 3 seconds. Screenshot: Sid Dutta</figcaption>
+            </figure>
+
+            <ol class="steps">
+              <li><strong>Talking to the Mac.</strong> On a double clap the ESP32 prints SLEEP over USB serial. A Python script on the Mac reads the port with pyserial and runs <code>pmset sleepnow</code>.</li>
+              <li><strong>RTOS tasks.</strong> I rewrote the single loop as three FreeRTOS tasks connected by queues: a sampler, a detector, and a communication task. The sampler has the highest priority, so the microphone is never starved while another task is busy.</li>
+              <li><strong>Waking over Bluetooth.</strong> A serial cable cannot wake a sleeping Mac, so the ESP32 also acts as a Bluetooth keyboard. On the next double clap it sends a Shift key press, which wakes the Mac.</li>
+            </ol>
+
+            <figure class="snap snap-med snap-right tape-c tilt-r">
+              <img src="images/project-clap-breadboard.jpg" width="1594" height="1600" loading="lazy" alt="A breadboard with an ESP32, a microphone module, and an LCD screen with many colored jumper wires">
+              <figcaption>The full breadboard. The LCD in this photo is not part of the final project. Photo: Sid Dutta</figcaption>
+            </figure>
+
+            <h3>The outcome</h3>
+            <p><strong>What worked.</strong> A double clap puts the Mac to sleep, and a second double clap wakes it with a Bluetooth key press. On my Mac the USB port stayed powered during sleep, so the same board kept running. I have not tested other Macs, and they may behave differently.</p>
+            <p><strong>What went wrong, and what fixed it.</strong></p>
+            <ul class="steps">
+              <li>Reading the microphone every 10 milliseconds missed the loud part of a clap. Taking the peak-to-peak swing over a 50 millisecond window fixed it.</li>
+              <li>The Mac went to sleep over and over. Leftover claps and startup noise from the sleep and wake cycle were being read as new double claps. I flushed the serial buffer after sleeping and made the ESP32 ignore sound for a few seconds after boot and after each sleep command.</li>
+            </ul>
+
+            <h3>ECE skills gained</h3>
+            <ul class="steps">
+              <li>Analog-to-digital conversion and signal processing: sampling a sensor, peak-to-peak measurement, thresholds with hysteresis.</li>
+              <li>Embedded programming in C++, including FreeRTOS tasks, priorities, and queues.</li>
+              <li>Communication protocols: UART serial over USB and a Bluetooth HID keyboard.</li>
+              <li>Python scripting to connect a microcontroller to a computer.</li>
+              <li>Hardware debugging: cables, pairing state, library versions, and breadboard wiring.</li>
+            </ul>
+
+            <h3>Final thoughts</h3>
+            <p>I started this project with little microcontroller experience. I can now read a sensor, split firmware into RTOS tasks, and connect a device to a computer over serial and Bluetooth. This project strengthened my interest in embedded systems and signal processing. I enjoyed programming hardware at a low level, processing the signal from the microphone, and making something useful happen with it. Possible next steps are recognizing a spoken wake word instead of a clap, and moving to an ESP32-S3, which has native USB.</p>
           </div>
         </article>
       </section>
